@@ -1,0 +1,47 @@
+{
+  "scope": "Recorded automated paper positions from two November 2026 Atlas ledgers. Net per position is the sum of its exit-fill realized P&L, including modeled costs. All positions counted were closed and totals reconcile with the virtual cash balances. Each run used multiple settings versions.",
+  "unit": "virtual SOL",
+  "paperRuns": [
+    {
+      "name": "Simple Scalper",
+      "firstFillUtc": "2026-11-14T05:43:17Z",
+      "lastFillUtc": "2026-11-15T02:55:20Z",
+      "closedPositions": 79,
+      "positivePositions": 4,
+      "negativePositions": 75,
+      "netLamports": -990392297,
+      "settingsVersions": 3
+    },
+    {
+      "name": "Narrative Paper",
+      "firstFillUtc": "2026-11-15T17:26:03Z",
+      "lastFillUtc": "2026-11-16T23:54:47Z",
+      "closedPositions": 14,
+      "positivePositions": 7,
+      "negativePositions": 7,
+      "netLamports": -676188777,
+      "settingsVersions": 4
+    }
+  ],
+  "highlightedSettingsBatch": {
+    "run": "Narrative Paper",
+    "version": 6,
+    "closedPositions": 4,
+    "positivePositions": 3,
+    "negativePositions": 1,
+    "netLamports": 396535735
+  },
+  "example": {
+    "run": "Simple Scalper",
+    "entryUtc": "2026-11-14T05:43:17Z",
+    "exitUtc": "2026-11-14T05:48:27Z",
+    "entryCashFlowLamports": -100010000,
+    "exitCashFlowLamports": 101935777,
+    "netLamports": 1925777,
+    "netPercentOfCostBasis": 1.92558444,
+    "entrySignal": "One-minute momentum +0.74%",
+    "exitReason": "Maximum hold time",
+    "classification": "SIMULATED PAPER EXECUTION"
+  },
+  "interpretation": "Recorded simulated outcomes under changing settings. The highlighted batch was small and observed during tuning. It does not establish out-of-sample performance."
+}

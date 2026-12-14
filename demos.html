@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive demos · Abderrahmane Chebli</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+<script defer src="demos.js"></script><script defer src="interface.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="index.html">Chebli Abderrahmane</a><nav aria-label="Demo navigation"><a href="#masking">Masking</a><a href="#atlas">Atlas</a><a href="#pdf">Document Q&amp;A</a><a href="projects.html">All projects</a><a href="engineer.html" class="profile-link">Engineer’s Profile</a></nav></header>
+<main class="workbench" id="main">
+<header class="workbench-head"><h1>Interactive demos</h1><p>Replay a research decision, inspect what an AI provider sees, or retrieve evidence from a source document.</p></header>
+  <section class="feature" id="masking">
+    <div class="section-title"><h2>Data Masking Engine for AI Workflows</h2><a href="case-studies/privacy-and-cost.html">Read case study ↗</a></div>
+    <p>Ask for a customer follow-up with a name and email. A sample quote record supplies the callback number and Friday deadline. See which details leave the app and what comes back.</p>
+    <form id="mask-form">
+      <div class="controls">
+        <label for="sample">Example language<select id="sample"><option value="0">English · customer follow-up</option><option value="1">Français · suivi de devis</option></select></label>
+        <label for="mode">Masking mode<select id="mode"><option value="balanced">Balanced · keep quote IDs</option><option value="strict">Strict · mask quote IDs too</option></select></label>
+      </div>
+      <div class="output mask-step">
+        <h3>1. What the user enters</h3>
+        <label for="message">Request<textarea id="message" required maxlength="2000" rows="3"></textarea></label>
+        <label for="retrieved-context">Quote record the app retrieves<textarea id="retrieved-context" required maxlength="2000" rows="2"></textarea></label>
+        <button type="submit">Run masking example</button>
+      </div>
+    </form>
+    <div class="mask-flow" aria-live="polite">
+      <article class="output mask-step"><h3>2. Payload the provider receives</h3><p>Name, email, and phone become placeholders. The same name gets the same placeholder in the request and quote record.</p><pre id="masked"></pre></article>
+      <div class="comparison">
+        <article class="output mask-step"><h3>3. Reply from the simulated provider</h3><p>The provider drafts the email using the placeholders it received.</p><pre id="provider-reply"></pre></article>
+        <article class="output mask-step visible-reply"><h3>4. Reply the user sees</h3><p>The app restores the original values locally and displays a ready-to-review email draft.</p><pre id="restored"></pre></article>
+      </div>
+      <p class="note" id="mask-summary"></p>
+    </div>
+    <details class="subpanel mask-map">
+      <summary>Inspect the placeholder-to-value mapping</summary>
+      <div class="table-wrap"><table><thead><tr><th>Placeholder sent</th><th>Original value retained locally</th></tr></thead><tbody id="mapping"></tbody></table></div>
+    </details>
+    <p class="note">This example runs in your browser. The provider reply is a scripted simulation. The demo recognizes the example names, common email and phone patterns, and selected quote and reference IDs. Use fictional details.</p>
+
+    <div class="two-columns">
+      <article class="subpanel"><h3>Offline benchmark</h3><p>Six labeled messages. Counts are unique spans per message.</p><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Correct</th><th>Missed</th><th>Extra</th></tr></thead><tbody id="benchmark"></tbody></table></div></article>
+      <article class="subpanel" id="cost"><h3>Model Usage and Cost Controls</h3>
+        <form class="cost-form" id="cost-form"><label>Input tokens<input type="number" id="input-tokens" min="0" max="10000000" step="1" value="12000" required></label><label>Output tokens<input type="number" id="output-tokens" min="0" max="10000000" step="1" value="250" required></label><label>Model pricing<select id="price"><option value="economy">Economy · $0.50 / $2.00 per M</option><option value="premium">Premium · $3.00 / $15.00 per M</option></select></label><label>Per-request budget ($)<input type="number" id="budget" min="0" max="1000" step="0.001" value="0.020" required></label><button type="submit">Estimate cost</button></form>
+        <p class="result" id="cost-result" role="status"></p><p class="note">At 12,000 input and 250 output tokens, Economy costs $0.0065 per request and Premium costs $0.0398. A $0.020 budget permits Economy. Prices are illustrative. Monthly totals assume 1,000 identical requests.</p>
+      </article>
+    </div>
+  </section>
+  <section class="feature" id="atlas">
+    <div class="section-title"><h2>Atlas</h2><a href="case-studies/atlas.html">Read case study ↗</a></div>
+    <p>Atlas recorded completed paper trades while settings were being tuned. The archived excerpt below shows one closed position, followed by the totals from the two trading runs.</p>
+    <section class="subpanel" aria-labelledby="recorded-trade">
+      <h3 id="recorded-trade">Recorded paper round trip · November 14, 2026</h3>
+      <ol class="timeline">
+        <li><strong>Momentum signal</strong><span>+0.74% over one minute</span></li>
+        <li><strong>Simulated entry · 05:43:17 UTC</strong><span>0.100010000 virtual SOL debit</span></li>
+        <li><strong>Simulated exit · 05:48:27 UTC</strong><span>0.101935777 virtual SOL credit · max hold reached</span></li>
+      </ol>
+      <p class="result">+0.001925777 virtual SOL net after modeled costs · +1.93% on the position’s cost basis</p>
+      <p class="note">One winning round trip. Across the two paper ledgers, 11 of 93 closed positions were positive and both ledgers ended negative overall. One four-position settings batch finished positive.</p>
+      <a href="case-studies/atlas.html#paper-results">Compare the recorded runs ↗</a>
+    </section>
+    <h3 class="paper-fixture-title" id="paper-experiments">Synthetic friction and missing-data examples</h3>
+    <p>These separate fixtures let you change costs and evidence completeness without changing the historical result above.</p>
+    <form id="replay-form"><div class="controls"><label>Evidence<select id="replay-case"><option value="complete">Complete evidence</option><option value="missing">Missing observation</option></select></label><label>Friction per side<select id="friction"><option value="base">Base · 0.20%</option><option value="higher">Higher · 0.80%</option></select></label></div><button type="submit">Run synthetic example</button></form>
+    <div id="atlas-result" aria-live="polite"><ol id="timeline" class="timeline"></ol><p id="paper-outcome" class="result"></p></div>
+  </section>
+  <section class="feature" id="pdf">
+    <div class="section-title"><h2>PDF Question Answering</h2><a href="assets/fictional-pilot-guide.pdf">Open source PDF ↗</a></div>
+    <p>An offline companion to my IBM capstone. This demo retrieves a passage from a fictional three-page guide, opens the source page, and abstains when the query lacks enough evidence.</p>
+    <div class="example-buttons" aria-label="Sample questions">
+      <button type="button" data-question="How long are pilot uploads retained?">Retention</button>
+      <button type="button" data-question="Who approves external messages?">Human approval</button>
+      <button type="button" data-question="What does the subscription cost?">Missing evidence</button>
+    </div>
+    <form id="question-form"><label>Ask about the pilot guide<input id="question" type="text" required maxlength="300"></label><button type="submit">Find evidence</button></form>
+    <div class="output answer" aria-live="polite"><h3 id="answer-title"></h3><p id="answer"></p><a id="citation" hidden></a></div>
+    <p class="note">For the retention question, check the 14-day answer against page 2. The subscription cost question tests what happens when the guide contains no supporting passage.</p>
+  </section>
+
+</main>
+<footer><a href="index.html">Portfolio home</a><a href="projects.html">All projects</a></footer>
+</body>
+</html>

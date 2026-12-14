@@ -1,0 +1,32 @@
+{
+  "description": "Fabricated interface fixtures. Values are not Watson NLP results.",
+  "responses": [
+    {
+      "input": "I'm happy we won, but worried about next week.",
+      "scores": {
+        "anger": 0.03,
+        "disgust": 0.01,
+        "fear": 0.52,
+        "joy": 0.42,
+        "sadness": 0.02
+      },
+      "dominant": "fear"
+    },
+    {
+      "input": "Great, another outage.",
+      "scores": {
+        "anger": 0.29,
+        "disgust": 0.08,
+        "fear": 0.03,
+        "joy": 0.55,
+        "sadness": 0.05
+      },
+      "dominant": "joy"
+    },
+    {
+      "input": "",
+      "scores": null,
+      "dominant": null
+    }
+  ]
+}

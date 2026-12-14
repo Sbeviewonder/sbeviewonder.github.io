@@ -1,0 +1,43 @@
+{
+  "accuracy": 0.6768,
+  "trainingCount": 60000,
+  "testCount": 10000,
+  "cases": [
+    {
+      "actual": "Shirt",
+      "predicted": "Coat",
+      "count": 219,
+      "exampleIndex": 26
+    },
+    {
+      "actual": "Pullover",
+      "predicted": "Coat",
+      "count": 209,
+      "exampleIndex": 74
+    },
+    {
+      "actual": "Pullover",
+      "predicted": "Shirt",
+      "count": 200,
+      "exampleIndex": 16
+    },
+    {
+      "actual": "Shirt",
+      "predicted": "T-shirt/top",
+      "count": 197,
+      "exampleIndex": 40
+    },
+    {
+      "actual": "Coat",
+      "predicted": "Pullover",
+      "count": 194,
+      "exampleIndex": 10
+    },
+    {
+      "actual": "Shirt",
+      "predicted": "Sandal",
+      "count": 159,
+      "exampleIndex": 198
+    }
+  ]
+}
